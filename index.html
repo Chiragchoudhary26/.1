@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chirag Choudhary | Creative Developer</title>
+    
+    <!-- Dynamic SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23030303'/><text x='50' y='68' font-family='sans-serif' font-size='60' font-weight='bold' fill='%2300ffff' text-anchor='middle'>C</text></svg>">
+    
+    <!-- Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="noise-overlay"></div>
+    
+    <!-- Audio Elements -->
+    <audio id="ambient-sound" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+    <audio id="star-sound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+    <audio id="hover-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <div id="toast"><i class="fas fa-check" style="margin-right:8px;"></i> System updated successfully.</div>
+
+    <!-- Modals & Terminal -->
+    <div id="case-modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal" onclick="closeModal()"></i>
+            <h2 id="modal-title">Project Name</h2>
+            <p id="modal-desc"></p>
+            <h4>Architecture & Logic</h4>
+            <p class="modal-body-text">
+                Engineered with performance in mind. Minimized technical debt by utilizing scalable logical patterns. Ensured optimized memory management and fluid UI/UX delivery.
+            </p>
+        </div>
+    </div>
+
+    <div id="terminal-overlay">
+        <div class="term-header">
+            <div class="mac-btns"><div class="mac-btn close-btn"></div><div class="mac-btn min-btn"></div><div class="mac-btn max-btn"></div></div>
+            <div class="term-title">chirag@thinkpad:~ (Shift+T to close)</div>
+        </div>
+        <div class="term-body" id="term-output">
+            <div style="color: #888;">System initialized. Type 'help' to view commands.</div>
+        </div>
+        <div class="term-body" style="flex-grow: 0; padding-top: 0;">
+            <div class="term-input-line"><span class="term-prefix">~</span><input type="text" id="term-input" autocomplete="off" spellcheck="false"></div>
+        </div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+    <div id="canvas-container"></div>
+
+    <!-- Header (Nav, Time, Status) -->
+    <nav id="navbar" class="intro-hidden">
+        <div class="logo">Chirag26</div>
+        
+        <!-- Moved to Top -->
+        <div class="nav-center">
+            <div class="status-badge"><span class="pulse-dot"></span> Available</div>
+            <div class="live-time" id="live-time">IND — 00:00:00</div>
+        </div>
+
+        <ul>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#work" class="nav-link">Work</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="social-sidebar sidebar-intro-hidden" id="sidebar">
+        <a href="https://github.com/Chiragchoudhary26" target="_blank" class="hover-trigger"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/chirag.xxvi/" target="_blank" class="hover-trigger"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:kalilinux5488@gmail.com" class="hover-trigger"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-site-content">
+        <section class="hero" id="home">
+            <p class="intro-text reveal-up">Chirag Choudhary</p>
+            <h1 class="reveal-up delay-100">Crafting <br><span>Digital Excellence.</span></h1>
+            <p class="typing-wrapper reveal-up delay-200">I engineer robust <span id="typed-output"></span></p>
+            <div class="btn-group reveal-up delay-200">
+                <a href="#work" class="btn nav-link hover-trigger">Explore Work</a>
+                <a href="https://github.com/Chiragchoudhary26" target="_blank" class="btn btn-secondary hover-trigger">GitHub Profile</a>
+            </div>
+        </section>
+
+        <section class="content-section" id="about">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">The Architect</h2>
+            </div>
+            
+            <div class="about-wrapper">
+                <div class="about-text-container reveal-up delay-100">
+                    <p class="about-text">
+                        I'm a developer and a <span>BCA student</span> who looks beyond the surface level of coding. I specialize in <span>system optimization</span>, backend logic, and engineering seamless digital experiences.
+                    </p>
+                    <p class="about-text">
+                        Whether it's mastering <span>Java OOP concepts</span>, structuring clean architectures, or fixing deep-rooted memory leaks on my ThinkPad, I build things that are <span>fast, scalable, and elegantly designed.</span>
+                    </p>
+                </div>
+                
+                <!-- NEW PRO NEURAL ORB -->
+                <div class="about-visual reveal-up delay-200">
+                    <div class="orb-container">
+                        <canvas id="neural-orb"></canvas>
+                        <div class="orb-glow"></div>
+                        <i class="fab fa-java orb-center-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="work">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">Timeline</h2>
+                <p class="section-subtitle">Live repository tree from GitHub</p>
+            </div>
+            <div class="tree-container">
+                <div class="tree-line"></div>
+                <div id="repos-container-inner">
+                    <!-- Skeleton Loader initially -->
+                    <p style="color: #00ffff; font-family: 'JetBrains Mono'; margin-left: 50px;">Fetching from GitHub API...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="contact">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">Open for freelance opportunities and collaborations.</p>
+            </div>
+            <div class="contact-form-container reveal-up delay-100">
+                <form id="contact-form">
+                    <div class="input-group"><input type="text" id="name" required placeholder="Name"></div>
+                    <div class="input-group"><input type="email" id="email" required placeholder="Email Address"></div>
+                    <div class="input-group"><textarea id="message" rows="4" required placeholder="Project Details"></textarea></div>
+                    <button type="submit" class="submit-btn hover-trigger">Transmit Signal</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="reveal-up">
+            <div class="footer-text">&copy; 2026 Chirag Choudhary. All systems operational.</div>
+        </footer>
+    </div>
+
+    <div class="audio-toggle hover-trigger" id="audio-btn"><i class="fas fa-play" id="audio-icon"></i></div>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+</body>
+</html>
